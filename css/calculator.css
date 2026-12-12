@@ -7,6 +7,7 @@ body{background:var(--surface)}
 .site-header .container{max-width:none}
 .calc-header__actions{display:flex;align-items:center;gap:16px}
 .btn--block{width:100%}
+.print-header{display:none}
 
 /* ── Shell ── */
 .wizard{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);min-height:calc(100vh - var(--header-h))}
@@ -215,10 +216,6 @@ body{background:var(--surface)}
 .vis--center .vis-badge{background:var(--white);box-shadow:0 18px 40px rgba(10,20,54,.22)}
 .vis--center .vis-caption{color:var(--navy-950);font-weight:500}
 
-.battery-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem;font-weight:600;color:var(--navy)}
-.battery-opt select{min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--white);font:inherit;font-weight:500}
-.battery-note{margin-top:8px;font-size:.78rem;color:var(--subtle)}
-
 .custom-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .custom-row label{font-size:.9rem;font-weight:600;color:var(--navy)}
 .stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden;background:var(--white)}
@@ -228,3 +225,22 @@ body{background:var(--surface)}
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .custom-note{font-size:.8rem;color:var(--muted);min-height:1.2em}
 #customReset{justify-self:start}
+
+/* ── Print (step 5 estimate only) ── */
+@media print{
+  .site-header,.w-progress,.proposal-topbar,.w-footer,.modal,.quickbar{display:none !important}
+  body{background:var(--white)}
+  .print-header{display:block;margin-bottom:18px;font-family:var(--font-head);color:var(--navy);font-size:.92rem;line-height:1.6}
+  .print-header strong{font-size:1.1rem}
+  .wizard{display:block;min-height:0}
+  .w-left,.w-right{width:100%;border:0}
+  .w-visual{padding:0;display:block}
+  .vis{display:none !important}
+  .vis.is-active{display:block !important}
+  .vis--proposal{overflow:visible;gap:20px;margin-bottom:24px}
+  .w-right__inner{overflow:visible;padding:0}
+  .acc{break-inside:avoid;box-shadow:none}
+  .acc__body[hidden]{display:grid !important}
+  .acc__head svg{display:none}
+  .prop-panel,.disclaimer{break-inside:avoid;box-shadow:none}
+}

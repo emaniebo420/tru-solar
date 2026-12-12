@@ -40,7 +40,7 @@
 
   /* ── Elements ──────────────────────────────────────────────────── */
   const el = {
-    back: $('#btnBack'), next: $('#btnNext'), book: $('#btnBook'),
+    back: $('#btnBack'), next: $('#btnNext'), book: $('#btnBook'), print: $('#btnPrint'),
     progress: $('#progressHeader'), progressBar: $('#progressBar'), progressFill: $('#progressFill'),
     stepLabel: $('#stepLabel'), pctLabel: $('#pctLabel'), topbar: $('#proposalTopbar'),
     bill: $('#billInput'), kwh: $('#kwhInput'), addr: $('#addrInput'),
@@ -78,6 +78,7 @@
     el.back.hidden = state.step === 1;
     el.next.hidden = final;
     el.book.hidden = !final;
+    el.print.hidden = !final;
     el.next.disabled = !canProceed();
 
     if (moveFocus) {
@@ -417,6 +418,10 @@
   el.next.addEventListener('click', goNext);
   el.back.addEventListener('click', goBack);
   el.book.addEventListener('click', () => { window.location.href = 'index.html?from=calculator#contact'; });
+  el.print.addEventListener('click', () => window.print());
+
+  const printDate = $('#printDate');
+  if (printDate) printDate.textContent = new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
 
   window.addEventListener('resize', () => { if (state.step === 2) drawGraph(); });
 

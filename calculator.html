@@ -38,6 +38,7 @@
     <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></symbol>
   </defs>
 </svg>
 
@@ -82,6 +83,11 @@
 </dialog>
 
 <main class="wizard" id="wizard">
+
+  <div class="print-header" aria-hidden="true">
+    <strong>TruSolar</strong> solar estimate — generated <span id="printDate"></span><br>
+    0927 137 4314 · trusolarph@gmail.com · This is an estimate, not a quotation.
+  </div>
 
   <!-- LEFT: visual -->
   <section class="w-left" aria-label="Preview">
@@ -349,6 +355,7 @@
     <div class="w-footer">
       <button type="button" class="btn btn--outline" id="btnBack" hidden>Back</button>
       <button type="button" class="btn btn--primary" id="btnNext" disabled>Next<svg><use href="#i-arrow"/></svg></button>
+      <button type="button" class="btn btn--outline" id="btnPrint" hidden><svg><use href="#i-print"/></svg>Print</button>
       <button type="button" class="btn btn--gold" id="btnBook" hidden>Book a free site visit<svg><use href="#i-arrow"/></svg></button>
     </div>
   </section>
