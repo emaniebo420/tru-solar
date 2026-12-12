@@ -229,6 +229,26 @@
     if (el) el.textContent = String(new Date().getFullYear());
   }
 
+  /* ── Scroll reveal ─────────────────────────────────────────────── */
+  function initReveal() {
+    const targets = $$('.trust__item, .section-head, .service, .step, .promo__copy, .roi-empty, .roi, .project, .quote, .why__item, .faq__list, .contact__info, .contact__form');
+    if (!targets.length) return;
+    targets.forEach((t) => t.classList.add('reveal'));
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((t) => t.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initNav();
     initTabs();
@@ -236,5 +256,6 @@
     initRoi();
     initContactForm();
     initYear();
+    initReveal();
   });
 })();

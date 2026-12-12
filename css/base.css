@@ -78,6 +78,18 @@ ul,ol{list-style:none}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
 
+/* ── Scroll reveal ──
+   html.js-reveal is set by a tiny blocking script in <head>, before first
+   paint, so there is never a flash of visible-then-hidden content; if that
+   script does not run (JS disabled/blocked), .reveal elements are simply
+   visible, unstyled. */
+.reveal{opacity:1;transform:none}
+html.js-reveal .reveal{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);
+}
+html.js-reveal .reveal.is-visible{opacity:1;transform:none}
+
 /* ── Layout ── */
 .container{width:100%;max-width:calc(var(--container) + var(--gutter) * 2);margin-inline:auto;padding-inline:var(--gutter)}
 

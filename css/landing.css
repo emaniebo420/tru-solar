@@ -118,16 +118,6 @@
 .promo__steps{margin:28px 0 32px;display:grid;gap:14px}
 .promo__steps li{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.82);font-size:.95rem}
 .promo__steps li span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex-shrink:0;background:rgba(240,180,41,.14);border:1px solid rgba(240,180,41,.4);color:var(--gold);font-weight:700;font-size:.8rem}
-.promo__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);padding:28px}
-.promo__card-tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:16px}
-.promo__big{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:20px 22px;margin-bottom:12px}
-.promo__big span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:2px}
-.promo__big strong{font-family:var(--font-head);font-size:2.4rem;color:var(--navy);letter-spacing:-.03em;line-height:1.1}
-.promo__pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.promo__pair div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:14px 16px}
-.promo__pair span{display:block;font-size:.74rem;color:rgba(255,255,255,.78);margin-bottom:2px}
-.promo__pair strong{font-family:var(--font-head);font-size:1.15rem;color:var(--white)}
-.promo__fine{margin-top:16px;font-size:.78rem;color:rgba(255,255,255,.75)}
 
 /* ── ROI ── */
 .roi-empty{display:flex;align-items:center;gap:20px;padding:28px 32px;background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted)}
@@ -323,3 +313,12 @@
 .bill .stepper input::-webkit-outer-spin-button,.bill .stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .bill .stepper:focus-within{outline:3px solid var(--navy);outline-offset:2px}
 .bill .stepper input:focus-visible{outline:0}
+
+/* ── 404 page ── */
+.error{padding-block:clamp(72px,14vw,160px);text-align:center}
+.error__inner{max-width:560px}
+.error__code{font-family:var(--font-head);font-size:clamp(4rem,12vw,7rem);font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.error h1{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px}
+.error__lead{font-size:1.05rem;color:var(--muted);margin-bottom:32px}
+.error__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media (max-width:480px){.error__cta .btn{flex:1 1 100%}}
