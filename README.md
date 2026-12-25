@@ -9,13 +9,14 @@ directly in a browser) with no setup beyond the files in this repo.
 
 ## Pages
 
-- **`index.html`** — Landing page: hero, residential/commercial overview,
-  "how it works", solar savings calculator promo, ROI comparison, project
-  gallery, testimonials, FAQ, and a contact form.
-- **`calculator.html`** — "Solar Design Studio": a 5-step wizard that asks
-  for property type, electricity usage, project type, and address, then
-  generates an instant proposal (system size, monthly/lifetime savings,
-  payback period, and a pricing breakdown).
+- **`index.html`**: headline with a monthly bill estimate, company facts,
+  systems by property type, installation process, savings comparison (shown
+  after a calculator run), completed installations, customer comments, about,
+  FAQ and contact form.
+- **`calculator.html`**: five-step calculator for property type, electricity
+  use, project type and an optional address. The result shows system size,
+  cost, savings and payback, and the number of panels and battery size can be
+  changed.
 
 ## Project structure
 
@@ -29,11 +30,12 @@ directly in a browser) with no setup beyond the files in this repo.
 │   └── calculator.css      # Styles for calculator.html
 ├── js/
 │   ├── model.js            # Sizing, savings and pricing model (single source of truth)
-│   ├── landing.js          # Nav, tabs, example card, ROI section, contact form
+│   ├── landing.js          # Menu, bill estimate, savings section, contact form
 │   └── calculator.js       # Wizard state machine and rendering
 ├── assets/
-│   ├── favicon.svg
-│   ├── og-image.png        # Social sharing preview (1200x630)
+│   ├── favicon.svg         # Logo
+│   ├── og-image.png        # Link preview, logo and text only (1200x630)
+│   ├── LICENSE-tabler-icons.txt
 │   └── fonts/              # Self-hosted Inter and Sora (variable woff2)
 ├── robots.txt
 ├── sitemap.xml
@@ -44,6 +46,24 @@ Both pages share `css/base.css` so colours, type and buttons cannot drift apart.
 Every number shown on the site (calculator, homepage example card, savings
 projection) comes from `js/model.js`. To change pricing, offset or yield
 assumptions, edit the `CONFIG` object at the top of that file.
+
+## Electricity rate
+
+`CONFIG.RATE_PER_KWH` and `CONFIG.RATE_PERIOD` in `js/model.js` come from
+Meralco's monthly rate advisory. Change both when the rate changes. The
+estimate panel in `index.html` also holds fixed fallback values for visitors
+without JavaScript; update them at the same time.
+
+## Images and icons
+
+The site has no photos or illustrations. Icons are from
+[Tabler Icons](https://tabler.io/icons) 3.62.0 (MIT, see
+`assets/LICENSE-tabler-icons.txt`), copied as inline SVG `<symbol>` elements at
+the top of each page. To add one, copy its paths from the Tabler package into a
+new `<symbol>`.
+
+Add only photos of TruSolar's own installations, with the owner's permission.
+Remove location data (EXIF) from each file before committing it.
 
 ## Running locally
 
@@ -69,4 +89,5 @@ processed server-side.
   at the Vercel address (`https://tru-solar.vercel.app/`).
   Update them once a custom domain is connected.
 - This is proprietary business content for TruSolar, not an open-source
-  project, so no license file is included.
+  project, so the repository has no license of its own. The Tabler Icons
+  notice covers the icons only.

@@ -10,7 +10,10 @@
   'use strict';
 
   const CONFIG = Object.freeze({
-    RATE_PER_KWH: 15.551,      // Meralco overall residential rate, Nov 2026 (PHP/kWh); update monthly
+    // Meralco overall rate for a typical household, PHP/kWh. Changes monthly; update both lines.
+    // Source: meralco.com.ph advisory of 11 December 2026.
+    RATE_PER_KWH: 15.5903,
+    RATE_PERIOD: 'December 2026',
     DAYS_PER_MONTH: 30,
     PEAK_SUN_HOURS: 5.0,       // Philippine average
     SYSTEM_DERATE: 0.85,       // inverter, wiring and temperature losses
@@ -73,7 +76,8 @@
     const recommendedPanels = Math.max(1, Math.ceil((recKwp * 1000) / CONFIG.PANEL_WATTS));
     const customPanels = Number.isInteger(i.panels) && i.panels > 0 ? i.panels : null;
     const panels = customPanels || recommendedPanels;
-    const kwp = customPanels ? (panels * CONFIG.PANEL_WATTS) / 1000 : recKwp;
+    // Price and output always follow whole panels, so the same panel count gives the same estimate.
+    const kwp = (panels * CONFIG.PANEL_WATTS) / 1000;
     const productionKwh = kwp * CONFIG.PEAK_SUN_HOURS * efficiency;
     // Share of usage covered; panels beyond 100% of usage add cost but no bill savings here.
     const offset = Math.min(1, productionKwh / dailyKwh);

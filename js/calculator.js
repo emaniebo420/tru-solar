@@ -42,10 +42,10 @@
   const el = {
     back: $('#btnBack'), next: $('#btnNext'), book: $('#btnBook'),
     progress: $('#progressHeader'), progressBar: $('#progressBar'), progressFill: $('#progressFill'),
-    stepLabel: $('#stepLabel'), pctLabel: $('#pctLabel'), topbar: $('#proposalTopbar'),
+    stepLabel: $('#stepLabel'),
     bill: $('#billInput'), kwh: $('#kwhInput'), addr: $('#addrInput'),
     billErr: $('#billErr'), kwhErr: $('#kwhErr'),
-    modal: $('#roofModal'), roofConfirm: $('#roofConfirm'), roofHint: $('#roofHint'), roofImg: $('#modalRoofImg'),
+    modal: $('#roofModal'), roofConfirm: $('#roofConfirm'), roofHint: $('#roofHint'),
     roofSummary: $('#roofSummary'), canvas: $('#usageChart'),
   };
 
@@ -54,7 +54,6 @@
       case 1: return !!state.type;
       case 2: return !!(state.bill || state.dailyKwh);
       case 3: return !!state.project && (state.project !== 'Roof' || !!state.roofType);
-      case 4: return state.address.trim().length > 3;
       default: return true;
     }
   }
@@ -69,10 +68,8 @@
     const pct = Math.round((state.step / TOTAL_STEPS) * 100);
     el.progress.hidden = !(state.step > 1 && state.step < TOTAL_STEPS);
     el.stepLabel.textContent = `Step ${state.step} of ${TOTAL_STEPS}`;
-    el.pctLabel.textContent = pct + '%';
     el.progressFill.style.width = pct + '%';
     el.progressBar.setAttribute('aria-valuenow', String(pct));
-    el.topbar.hidden = state.step !== TOTAL_STEPS;
 
     const final = state.step === TOTAL_STEPS;
     el.back.hidden = state.step === 1;
@@ -85,6 +82,14 @@
       if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: false }); }
     }
     if (state.step === 2) drawGraph();
+    // Load Google Maps only when the visitor reaches the address step.
+    if (state.step === 4 && !$('#mapFrame').dataset.loaded) showMap(state.address);
+  }
+
+  function showMap(address) {
+    const frame = $('#mapFrame');
+    frame.dataset.loaded = 'true';
+    frame.src = `https://www.google.com/maps?q=${encodeURIComponent(address.trim() || 'Philippines')}&output=embed`;
   }
 
   /* ── Navigation ────────────────────────────────────────────────── */
@@ -237,72 +242,72 @@
       `Estimated usage by time of day, about ${daily.toFixed(1)} kilowatt-hours in total per day. Illustrative shape.`);
   }
 
-  /* Step 3 */
-  const PROJECT_VISUALS = {
-    Roof: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><linearGradient id="prRoofGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1D4A"/><stop offset="1" stop-color="#1B2D6B"/></linearGradient>
-      <linearGradient id="prPanelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#31509F"/><stop offset="1" stop-color="#0F1D4A"/></linearGradient></defs>
-      <ellipse cx="100" cy="170" rx="78" ry="6" fill="#1B2D6B" opacity=".08"/>
-      <line x1="20" y1="168" x2="180" y2="168" stroke="#1B2D6B" stroke-width="3" stroke-linecap="round" opacity=".25"/>
-      <path d="M40,100 L100,42 L160,100 Z" fill="url(#prRoofGrad)"/>
-      <rect x="55" y="100" width="90" height="60" rx="3" fill="#F6F7FB" stroke="#1B2D6B" stroke-width="3"/>
-      <rect x="66" y="112" width="18" height="16" rx="2" fill="#fff" stroke="#1B2D6B" stroke-width="2"/>
-      <rect x="116" y="112" width="18" height="16" rx="2" fill="#fff" stroke="#1B2D6B" stroke-width="2"/>
-      <rect x="92" y="128" width="16" height="32" rx="2" fill="#1B2D6B"/>
-      <g transform="rotate(42 118 71)"><rect x="93" y="61" width="50" height="20" rx="2" fill="url(#prPanelGrad)" stroke="#F0B429" stroke-width="2"/>
-      <line x1="110" y1="61" x2="110" y2="81" stroke="#F6F7FB" stroke-width="1" opacity=".4"/><line x1="127" y1="61" x2="127" y2="81" stroke="#F6F7FB" stroke-width="1" opacity=".4"/><line x1="93" y1="71" x2="143" y2="71" stroke="#F6F7FB" stroke-width="1" opacity=".4"/></g></svg>`,
-    Ground: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><linearGradient id="pgPanelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#31509F"/><stop offset="1" stop-color="#0F1D4A"/></linearGradient></defs>
-      <ellipse cx="63" cy="161" rx="14" ry="4" fill="#1B2D6B" opacity=".12"/><ellipse cx="147" cy="161" rx="14" ry="4" fill="#1B2D6B" opacity=".12"/>
-      <line x1="20" y1="160" x2="180" y2="160" stroke="#1B2D6B" stroke-width="3" stroke-linecap="round" opacity=".25"/>
-      <line x1="63" y1="160" x2="63" y2="140" stroke="#1B2D6B" stroke-width="5" stroke-linecap="round"/><line x1="147" y1="160" x2="147" y2="113" stroke="#1B2D6B" stroke-width="5" stroke-linecap="round"/>
-      <g transform="rotate(-18 100 110)"><rect x="55" y="93" width="90" height="34" rx="3" fill="url(#pgPanelGrad)" stroke="#F0B429" stroke-width="2.5"/>
-      <line x1="77.5" y1="93" x2="77.5" y2="127" stroke="#F6F7FB" stroke-width="1" opacity=".4"/><line x1="100" y1="93" x2="100" y2="127" stroke="#F6F7FB" stroke-width="1" opacity=".4"/><line x1="122.5" y1="93" x2="122.5" y2="127" stroke="#F6F7FB" stroke-width="1" opacity=".4"/><line x1="55" y1="110" x2="145" y2="110" stroke="#F6F7FB" stroke-width="1" opacity=".4"/></g></svg>`,
-    Canopy: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><linearGradient id="pcPanelGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#31509F"/><stop offset="1" stop-color="#0F1D4A"/></linearGradient>
-      <linearGradient id="pcCarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1D4A"/><stop offset="1" stop-color="#1B2D6B"/></linearGradient></defs>
-      <ellipse cx="100" cy="171" rx="62" ry="5" fill="#1B2D6B" opacity=".1"/>
-      <line x1="20" y1="170" x2="180" y2="170" stroke="#1B2D6B" stroke-width="3" stroke-linecap="round" opacity=".25"/>
-      <rect x="58" y="80" width="10" height="88" fill="#1B2D6B"/><rect x="132" y="80" width="10" height="88" fill="#1B2D6B"/>
-      <rect x="40" y="55" width="120" height="26" rx="3" fill="url(#pcPanelGrad)" stroke="#F0B429" stroke-width="2.5"/>
-      <line x1="64" y1="55" x2="64" y2="81" stroke="#F6F7FB" stroke-width="1" opacity=".35"/><line x1="88" y1="55" x2="88" y2="81" stroke="#F6F7FB" stroke-width="1" opacity=".35"/><line x1="112" y1="55" x2="112" y2="81" stroke="#F6F7FB" stroke-width="1" opacity=".35"/><line x1="136" y1="55" x2="136" y2="81" stroke="#F6F7FB" stroke-width="1" opacity=".35"/>
-      <path d="M84,128 L92,112 L116,112 L122,128 Z" fill="#0F1D4A" opacity=".85"/><rect x="72" y="128" width="56" height="20" rx="8" fill="url(#pcCarGrad)"/>
-      <circle cx="86" cy="150" r="9" fill="#0F1D4A"/><circle cx="86" cy="150" r="3" fill="#F6F7FB"/><circle cx="114" cy="150" r="9" fill="#0F1D4A"/><circle cx="114" cy="150" r="3" fill="#F6F7FB"/></svg>`,
-  };
+  /* Assumption list and yield table, read from the model so they cannot drift */
+  function renderAssumptions() {
+    const pct = (n) => Math.round(n * 100) + '%';
+    const perKwp = Object.values(CONFIG.COST_PER_KWP).reduce((a, b) => a + b, 0) * (1 + CONFIG.VAT);
+    setText('asRate', `₱${CONFIG.RATE_PER_KWH.toFixed(2)} per kWh (Meralco, ${CONFIG.RATE_PERIOD})`);
+    setText('asSun', `${CONFIG.PEAK_SUN_HOURS} peak sun hours a day`);
+    setText('asLoss', pct(1 - CONFIG.SYSTEM_DERATE));
+    setText('asPanel', `${CONFIG.PANEL_WATTS} W`);
+    setText('asOffset', `${pct(CONFIG.OFFSET_BY_TYPE.residential)} for homes, ${pct(CONFIG.OFFSET_BY_TYPE.commercial)} for businesses, rounded up to whole panels`);
+    setText('asSavings', `${pct(CONFIG.SAVINGS_REALIZATION)} of the covered amount`);
+    setText('asPrice', `About ${formatPeso(perKwp)} per kWp, with VAT`);
+    setText('asBattery', `${formatPeso(CONFIG.BATTERY_PER_KWH)} per kWh, before VAT`);
 
+    const roof = CONFIG.YIELD_BY_ROOF;
+    const rows = [
+      ['Roof:Metal', 'Metal roof', roof.Metal],
+      ['Roof:Shingles', 'Shingle roof', roof.Shingles],
+      ['Roof:Flatroof', 'Flat roof', roof.Flatroof],
+      ['Roof:Tiles', 'Tile roof', roof.Tiles],
+      ['Ground', 'Ground mount', CONFIG.YIELD_BY_PROJECT.Ground],
+      ['Canopy', 'Canopy', CONFIG.YIELD_BY_PROJECT.Canopy],
+    ];
+    $('#yieldRows').replaceChildren(...rows.map(([key, label, value]) => {
+      const tr = document.createElement('tr');
+      tr.dataset.yield = key;
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = label;
+      const td = document.createElement('td');
+      td.textContent = pct(value);
+      tr.append(th, td);
+      return tr;
+    }));
+  }
+
+  /* Step 3 */
   $$('[data-project]').forEach((btn) => btn.addEventListener('click', () => {
     state.project = btn.dataset.project;
     if (state.project !== 'Roof') state.roofType = null;
     choose($$('[data-project]'), btn);
-    $('#vis3Icon').innerHTML = PROJECT_VISUALS[state.project];
     updateProjectLabels();
     render({ moveFocus: false });
     if (state.project === 'Roof') openRoofModal();
   }));
 
   function updateProjectLabels() {
-    const roofText = state.project === 'Roof' && state.roofType
-      ? `${state.roofType === 'Flatroof' ? 'Flat' : state.roofType} roof selected.` : '';
-    $('#vis3Label').textContent = state.project
-      ? `${state.project} solar installation${state.roofType ? ' · ' + (state.roofType === 'Flatroof' ? 'Flat' : state.roofType) + ' roof' : ''}`
-      : 'Select your project type';
-    el.roofSummary.hidden = !roofText;
-    el.roofSummary.textContent = roofText;
+    const isRoof = state.project === 'Roof';
+    let summary = '';
+    if (isRoof) {
+      summary = state.roofType
+        ? `${state.roofType === 'Flatroof' ? 'Flat' : state.roofType} roof selected.`
+        : 'Roof type not selected. Select Roof again to choose it.';
+    }
+    el.roofSummary.hidden = !summary;
+    el.roofSummary.textContent = summary;
+
+    const selected = isRoof ? `Roof:${state.roofType}` : state.project;
+    $$('#yieldRows tr').forEach((tr) => tr.classList.toggle('is-selected', tr.dataset.yield === selected));
   }
 
   /* Roof dialog (native <dialog>: focus trap, Esc and backdrop handled by the browser) */
-  const ROOF_IMAGES = {
-    Metal: `<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="160" fill="#F6F7FB"/>${[25, 75, 125, 175, 225, 275].map((x) => `<rect x="${x}" width="25" height="160" fill="#E3E6EE"/>`).join('')}<g stroke="#1B2D6B" stroke-width="2.5">${Array.from({ length: 13 }, (_, i) => `<line x1="${i * 25}" y1="0" x2="${i * 25}" y2="160"/>`).join('')}</g></svg>`,
-    Shingles: `<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="160" fill="#F6F7FB"/><g fill="#1B2D6B" stroke="#F6F7FB" stroke-width="2">${[0, 1, 2, 3, 4].map((r) => Array.from({ length: 8 }, (_, c) => `<rect x="${c * 42 - (r % 2 ? 20 : 10)}" y="${r * 36}" width="40" height="34" rx="2"/>`).join('')).join('')}</g></svg>`,
-    Tiles: `<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="160" fill="#F6F7FB"/><g fill="#1B2D6B">${Array.from({ length: 9 }, (_, i) => `<rect x="${5 + i * 36}" y="-10" width="26" height="90" rx="13"/>`).join('')}</g><g fill="#0F1D4A" opacity=".85">${Array.from({ length: 8 }, (_, i) => `<rect x="${23 + i * 36}" y="60" width="26" height="100" rx="13"/>`).join('')}</g></svg>`,
-    Flatroof: `<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="160" fill="#F6F7FB"/><rect width="300" height="14" fill="#1B2D6B"/><g stroke="#E3E6EE" stroke-width="3">${[44, 74, 104, 134].map((y) => `<line x1="0" y1="${y}" x2="300" y2="${y}"/>`).join('')}</g><rect x="190" y="80" width="60" height="40" rx="4" fill="#1B2D6B"/><g stroke="#F6F7FB" stroke-width="3"><line x1="200" y1="90" x2="240" y2="90"/><line x1="200" y1="100" x2="240" y2="100"/><line x1="200" y1="110" x2="240" y2="110"/></g><rect x="60" y="60" width="14" height="60" rx="4" fill="#0F1D4A"/></svg>`,
-  };
   let pendingRoof = null;
 
   function openRoofModal() {
     pendingRoof = state.roofType;
     $$('.modal__opt').forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.roof === pendingRoof)));
-    if (pendingRoof) el.roofImg.innerHTML = ROOF_IMAGES[pendingRoof];
     el.roofConfirm.disabled = !pendingRoof;
     el.roofHint.hidden = !!pendingRoof;
     if (typeof el.modal.showModal === 'function') el.modal.showModal(); else el.modal.setAttribute('open', '');
@@ -314,11 +319,11 @@
   $$('.modal__opt').forEach((btn) => btn.addEventListener('click', () => {
     pendingRoof = btn.dataset.roof;
     $$('.modal__opt').forEach((o) => o.setAttribute('aria-pressed', String(o === btn)));
-    el.roofImg.innerHTML = ROOF_IMAGES[pendingRoof];
     el.roofConfirm.disabled = false;
     el.roofHint.hidden = true;
   }));
   $('#roofClose').addEventListener('click', closeRoofModal);
+  el.modal.addEventListener('close', updateProjectLabels);
   el.modal.addEventListener('click', (e) => { if (e.target === el.modal) closeRoofModal(); });
   el.roofConfirm.addEventListener('click', () => {
     state.roofType = pendingRoof;
@@ -334,10 +339,7 @@
     state.address = el.addr.value;
     render({ moveFocus: false });
     clearTimeout(mapTimer);
-    mapTimer = setTimeout(() => {
-      const q = state.address.trim() || 'Philippines';
-      $('#mapFrame').src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
-    }, 600);
+    mapTimer = setTimeout(() => showMap(state.address), 600);
   });
 
   /* ── Step 5: proposal ──────────────────────────────────────────── */
@@ -362,13 +364,6 @@
     const pct = Math.round(r.offset * 100);
     const billPct = Math.round((r.monthlySavings / r.bill) * 100);
 
-    setText('ptbSavings', formatPeso(r.monthlySavings));
-    setText('ptbPct', billPct + '%');
-    const circ = 2 * Math.PI * 19;
-    const arc = $('#ptbArc');
-    arc.setAttribute('stroke-dasharray', circ.toFixed(2));
-    arc.setAttribute('stroke-dashoffset', (circ * (1 - billPct / 100)).toFixed(2));
-
     $('#barCurrent').style.height = '100%';
     $('#barFuture').style.height = (100 - billPct) + '%';
     $('#barSaved').style.height = billPct + '%';
@@ -383,9 +378,8 @@
 
     setText('specKwp', r.kwp.toFixed(2) + ' kWp');
     setText('specPanels', r.panels + ' panels');
+    setText('sumCost', formatPeso(r.cost.total));
     setText('accMonthly', formatPeso(r.monthlySavings));
-    setText('accDaily', formatPeso(r.monthlySavings / CONFIG.DAYS_PER_MONTH));
-    setText('accWeekly', formatPeso(r.monthlySavings / 4.345));
     setText('accPayback', r.paybackYears.toFixed(1) + ' years');
     setText('accLifetime', formatPeso(r.lifetimeSavings));
 
@@ -420,5 +414,6 @@
 
   window.addEventListener('resize', () => { if (state.step === 2) drawGraph(); });
 
+  renderAssumptions();
   render({ moveFocus: false });
 })();

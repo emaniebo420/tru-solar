@@ -1,9 +1,8 @@
 (function () {
   'use strict';
 
-  const { compute, formatPeso } = window.TruSolar;
+  const { CONFIG, compute, formatPeso } = window.TruSolar;
   const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const STORAGE_KEY = 'trusolar_proposal';
   const CONTACT_EMAIL = 'trusolarph@gmail.com';
 
@@ -30,33 +29,6 @@
     window.matchMedia('(min-width: 821px)').addEventListener('change', () => setOpen(false));
   }
 
-  /* ── Tabs (WAI-ARIA tabs pattern with arrow-key support) ───────── */
-  function initTabs() {
-    $$('[data-tabs]').forEach((root) => {
-      const tabs = $$('[role="tab"]', root);
-      const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-
-      const select = (index, focus) => {
-        tabs.forEach((tab, i) => {
-          const active = i === index;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
-          panels[i].hidden = !active;
-        });
-        if (focus) tabs[index].focus();
-      };
-
-      tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(i, false));
-        tab.addEventListener('keydown', (e) => {
-          const last = tabs.length - 1;
-          const moves = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last };
-          if (e.key in moves) { e.preventDefault(); select(moves[e.key], true); }
-        });
-      });
-    });
-  }
-
   /* ── Saved calculator run (shared with calculator.js) ──────────── */
   function loadSavedInput() {
     try {
@@ -67,7 +39,7 @@
     }
   }
 
-  /* ── Example estimate (hero card + calculator promo) ───────────── */
+  /* ── Example estimate (hero panel) ─────────────────────────────── */
   const EXAMPLE = { type: 'residential', bill: 7500, project: 'Roof', roofType: 'Metal' };
 
   function setText(id, text) {
@@ -84,6 +56,8 @@
     let panels = null;   // null = recommended for the chosen bill
     let battery = 0;
 
+    setText('bill-note', `Estimate for a residential metal roof at Meralco's ${CONFIG.RATE_PERIOD} rate of ₱${CONFIG.RATE_PER_KWH.toFixed(2)} per kWh. A site visit is needed for a quotation.`);
+
     const update = () => {
       const bill = Number(range.value);
       const r = compute({ ...EXAMPLE, bill, panels, batteryKwh: battery });
@@ -96,11 +70,9 @@
       setText('bill-now', formatPeso(bill));
       setText('bill-after', formatPeso(r.futureBill));
       setText('bill-save', formatPeso(r.monthlySavings));
-      setText('bill-kwp', `${r.kwp.toFixed(2)} kWp · ${r.panels} panels`);
+      setText('bill-kwp', `${r.kwp.toFixed(2)} kWp, ${r.panels} panels`);
       setText('bill-cost', formatPeso(r.cost.total));
       setText('bill-payback', r.paybackYears.toFixed(1) + ' years');
-      const after = document.getElementById('bar-after');
-      if (after) after.style.width = Math.round((r.futureBill / bill) * 100) + '%';
     };
     const setPanels = (v) => { if (Number.isFinite(v)) { panels = clamp(Math.round(v), 1, 200); update(); } };
     const setBattery = (v) => { if (Number.isFinite(v)) { battery = clamp(Math.round(v * 2) / 2, 0, 60); update(); } };
@@ -115,7 +87,7 @@
     update();
   }
 
-  /* ── Savings projection (from the visitor's last calculator run) ─ */
+  /* ── Savings over time: section appears only after a calculator run ─ */
   function initRoi() {
     const input = loadSavedInput();
     const r = input && compute(input);
@@ -134,7 +106,7 @@
       const without = r.bill * 12 * years;
       const max = Math.max(withSolar, without);
       const bars = [
-        ['bw' + years, withSolar, 'With TruSolar: '],
+        ['bw' + years, withSolar, 'With solar: '],
         ['bwo' + years, without, 'Without solar: '],
       ];
       bars.forEach(([id, value, label]) => {
@@ -144,8 +116,7 @@
       });
     });
 
-    $('#roi-empty').hidden = true;
-    $('#roi-chart').hidden = false;
+    $('#roi').hidden = false;
   }
 
   /* ── Contact form ──────────────────────────────────────────────── */
@@ -205,7 +176,7 @@
     prefillFromCalculator(form);
   }
 
-  /** When arriving from "Book Site Visit", carry the proposal over so the visitor does not retype it. */
+  /** When arriving from "Request a site visit", carry the proposal over so the visitor does not retype it. */
   function prefillFromCalculator(form) {
     if (new URLSearchParams(window.location.search).get('from') !== 'calculator') return;
     const input = loadSavedInput();
@@ -231,7 +202,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initNav();
-    initTabs();
     initExample();
     initRoi();
     initContactForm();
