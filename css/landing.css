@@ -92,9 +92,20 @@
 .project{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1.2fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
 .project h3{font-size:1rem}
 .project p{font-size:.92rem;color:var(--muted)}
+.subhead{font-size:1.15rem;margin:48px 0 4px}
+.subhead__note{font-size:.9rem;color:var(--subtle);margin-bottom:16px}
+.subhead__note a,.quote figcaption a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.installs{width:100%;border-collapse:collapse;font-size:.92rem}
+.installs th,.installs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.installs thead th{font-size:.82rem;font-weight:600;color:var(--subtle);border-bottom:2px solid var(--navy)}
+.installs tbody th{width:40%;font-weight:600;color:var(--navy)}
+.installs td{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.installs small{display:block;font-size:.82rem;font-weight:400;color:var(--subtle)}
+.installs.is-collapsed tbody tr:nth-child(n+9){display:none}
+#installs-toggle{margin-top:20px}
 
 /* ── Customer comments ── */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
 .quote{display:flex;flex-direction:column;gap:20px;border-top:2px solid var(--gold);padding-top:20px}
 .quote blockquote{flex:1;font-size:1.02rem;line-height:1.7}
 .quote figcaption strong{display:block;font-size:.95rem;color:var(--navy)}
@@ -186,6 +197,8 @@
   .roi__cards{grid-template-columns:1fr}
   .roi__row{grid-template-columns:1fr;gap:6px}
   .project{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  .installs{font-size:.82rem}
+  .installs th,.installs td{padding:10px 8px 10px 0}
   .form-row{grid-template-columns:1fr}
   .faq__answer{padding-right:0}
   .site-footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))}

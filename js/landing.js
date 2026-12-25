@@ -194,6 +194,29 @@
     ].join('\n'));
   }
 
+  /* ── Installation list ─────────────────────────────────────────── */
+  // Every row is in the HTML; without JavaScript the full table stays visible.
+  function initInstalls() {
+    const table = $('#installs');
+    const toggle = $('#installs-toggle');
+    if (!table || !toggle) return;
+    const total = table.tBodies[0].rows.length;
+
+    const setOpen = (open) => {
+      table.classList.toggle('is-collapsed', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Show fewer' : `Show all ${total} installations`;
+    };
+
+    toggle.hidden = false;
+    setOpen(false);
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (!open) toggle.scrollIntoView({ block: 'center' });
+    });
+  }
+
   /* ── Footer year ───────────────────────────────────────────────── */
   function initYear() {
     const el = $('#copy-year');
@@ -205,6 +228,7 @@
     initExample();
     initRoi();
     initContactForm();
+    initInstalls();
     initYear();
   });
 })();

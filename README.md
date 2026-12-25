@@ -54,6 +54,12 @@ Meralco's monthly rate advisory. Change both when the rate changes. The
 estimate panel in `index.html` also holds fixed fallback values for visitors
 without JavaScript; update them at the same time.
 
+## Completed installations
+
+The list in `index.html` (`#projects`) comes from posts on TruSolar's Facebook
+page. It gives the location and equipment only. Add a customer's name or words
+only with their permission.
+
 ## Images and icons
 
 The site has no photos or illustrations. Icons are from
