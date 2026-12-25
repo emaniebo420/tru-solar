@@ -126,7 +126,7 @@
 .contact__list a{text-decoration:underline;text-underline-offset:3px}
 .contact__list a:hover{color:var(--gold)}
 .contact__map{border-radius:var(--radius);overflow:hidden}
-.contact__map iframe{width:100%;height:220px;border:0;display:block;background:var(--surface)}
+.contact__map iframe{width:100%;height:320px;border:0;display:block;background:var(--surface)}
 
 .contact__form{background:var(--white);color:var(--ink);border-radius:var(--radius-lg);padding:clamp(20px,3.5vw,36px)}
 .contact__form h3{font-size:1.25rem;margin-bottom:20px}
