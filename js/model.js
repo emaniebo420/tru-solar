@@ -17,7 +17,7 @@
     DAYS_PER_MONTH: 30,
     PEAK_SUN_HOURS: 5.0,       // Philippine average
     SYSTEM_DERATE: 0.85,       // inverter, wiring and temperature losses
-    PANEL_WATTS: 400,
+    PANEL_WATTS: 630,          // size on TruSolar's recent installations (620-630 W)
     VAT: 0.12,
     LIFETIME_YEARS: 25,
     MAX_BILL: 10_000_000,      // sanity ceilings for fat-fingered input

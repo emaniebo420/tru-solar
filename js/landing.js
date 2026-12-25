@@ -33,7 +33,10 @@
   function loadSavedInput() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      return saved && saved.v === 2 && saved.input ? saved.input : null;
+      const input = saved && saved.v === 2 && saved.input;
+      if (!input) return null;
+      // A custom panel count only holds for the panel size it was chosen with.
+      return input.panelWatts === CONFIG.PANEL_WATTS ? input : { ...input, panels: null };
     } catch (e) {
       return null;
     }

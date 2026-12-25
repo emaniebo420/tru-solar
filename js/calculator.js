@@ -250,6 +250,7 @@
     setText('asSun', `${CONFIG.PEAK_SUN_HOURS} peak sun hours a day`);
     setText('asLoss', pct(1 - CONFIG.SYSTEM_DERATE));
     setText('asPanel', `${CONFIG.PANEL_WATTS} W`);
+    setText('panelSize', `${CONFIG.PANEL_WATTS} W`);
     setText('asOffset', `${pct(CONFIG.OFFSET_BY_TYPE.residential)} for homes, ${pct(CONFIG.OFFSET_BY_TYPE.commercial)} for businesses, rounded up to whole panels`);
     setText('asSavings', `${pct(CONFIG.SAVINGS_REALIZATION)} of the covered amount`);
     setText('asPrice', `About ${formatPeso(perKwp)} per kWp, with VAT`);
@@ -395,7 +396,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         v: 2,
-        input: { type: state.type, bill: state.bill, dailyKwh: state.dailyKwh, project: state.project, roofType: state.roofType, address: state.address.trim(), panels: state.panels, batteryKwh: state.batteryKwh },
+        input: { type: state.type, bill: state.bill, dailyKwh: state.dailyKwh, project: state.project, roofType: state.roofType, address: state.address.trim(), panels: state.panels, panelWatts: CONFIG.PANEL_WATTS, batteryKwh: state.batteryKwh },
       }));
     } catch (e) { /* storage unavailable (private mode / quota): homepage projection simply stays hidden */ }
   }
