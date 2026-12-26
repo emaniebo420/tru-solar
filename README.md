@@ -86,7 +86,7 @@ Then open `http://localhost:8000/index.html`.
 
 The contact form on `index.html` opens the visitor's email client via a
 `mailto:` link pre-filled with their submitted details, addressed to
-`trusolarph@gmail.com`. There is no backend — submissions are not stored or
+`trusolarmanila@gmail.com`. There is no backend — submissions are not stored or
 processed server-side.
 
 ## Notes

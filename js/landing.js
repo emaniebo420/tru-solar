@@ -4,7 +4,7 @@
   const { CONFIG, compute, formatPeso } = window.TruSolar;
   const $ = (sel, root = document) => root.querySelector(sel);
   const STORAGE_KEY = 'trusolar_proposal';
-  const CONTACT_EMAIL = 'trusolarph@gmail.com';
+  const CONTACT_EMAIL = 'trusolarmanila@gmail.com';
 
   /* ── Mobile navigation ─────────────────────────────────────────── */
   function initNav() {
